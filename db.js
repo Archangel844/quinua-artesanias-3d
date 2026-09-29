@@ -46,6 +46,8 @@ const mockData = {
       descripcion_qu: 'Maki rurasqa quinua iglesiacha protectora', 
       modelo_glb: 'iglesia_quinua.glb', 
       imagen_url: null, 
+      audio_es: 'desc_es.m4a',
+      audio_qu: 'desc_qu.m4a',
       artesano_id: 2, 
       alto_cm: 25.00, 
       ancho_cm: 15.00, 
@@ -59,8 +61,10 @@ const mockData = {
       titulo: 'Torito de Quinua Tradicional', 
       descripcion_es: 'Símbolo de fuerza, fecundidad y abundancia en la cultura andina.', 
       descripcion_qu: 'Torito maki rurasqa quinua marka', 
-      modelo_glb: 'iglesia_quinua.glb', 
+      modelo_glb: 'iglesia.glb', 
       imagen_url: null, 
+      audio_es: 'desc_es.m4a',
+      audio_qu: 'desc_qu.m4a',
       artesano_id: 2, 
       alto_cm: 30.00, 
       ancho_cm: 18.00, 
@@ -78,7 +82,8 @@ async function safeQuery(sql, params = []) {
   try {
     return await pool.query(sql, params);
   } catch (err) {
-    if (err.code === 'ECONNREFUSED' || err.code === 'ENOTFOUND' || err.message.includes('connect')) {
+    if (err.code === 'ECONNREFUSED' || err.code === 'ENOTFOUND' || err.code === 'ER_ACCESS_DENIED_ERROR' || err.code === 'ER_BAD_DB_ERROR' || err.message.includes('connect') || err.message.includes('Access denied')) {
+      console.log('MySQL no disponible o credenciales no configuradas, usando base de datos mock.');
       return handleMockQuery(sql, params);
     }
     throw err;

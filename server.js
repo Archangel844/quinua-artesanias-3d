@@ -12,7 +12,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(__dirname));
+// Servir index.html, CSS, JS y la carpeta assets/
+app.use(express.static(path.join(__dirname)));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // Asegurar carpetas de assets
 const modelsDir = path.join(__dirname, 'assets', 'models');

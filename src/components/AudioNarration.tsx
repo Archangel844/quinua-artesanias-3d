@@ -36,9 +36,13 @@ export default function AudioNarration({ audios }: AudioNarrationProps) {
       </div>
       <div className="narration-content">
         <p className="narration-label">{activeAudio.label}</p>
-        <audio controls preload="none" src={activeAudio.src} aria-label={activeAudio.label}>
-          <track kind="captions" />
-        </audio>
+        {activeAudio.src ? (
+          <audio controls preload="none" src={activeAudio.src} aria-label={activeAudio.label}>
+            <track kind="captions" />
+          </audio>
+        ) : (
+          <p className="audio-unavailable">Grabación de audio pendiente. Mientras tanto, puedes leer la transcripción.</p>
+        )}
         <p className="transcript"><strong>Transcripción</strong>{activeAudio.transcript}</p>
       </div>
     </section>

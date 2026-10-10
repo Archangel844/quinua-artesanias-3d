@@ -3,7 +3,7 @@ export type Language = 'Quechua' | 'Español' | 'English'
 export interface AudioNarration {
   language: Language
   label: string
-  src: string
+  src?: string
   transcript: string
 }
 

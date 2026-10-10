@@ -10,5 +10,6 @@ describe('AudioNarration', () => {
       fireEvent.click(screen.getByRole('tab', { name: audio.language }))
       expect(screen.getByText(audio.transcript)).toBeInTheDocument()
     })
+    expect(screen.getByText(/grabación de audio pendiente/i)).toBeInTheDocument()
   })
 })

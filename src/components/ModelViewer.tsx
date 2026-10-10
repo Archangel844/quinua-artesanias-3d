@@ -1,4 +1,4 @@
-import { createElement, useEffect, useState } from 'react'
+import { createElement, useEffect, useRef, useState } from 'react'
 import type { Piece } from '../types/catalog'
 if (typeof navigator === 'undefined' || !/jsdom/i.test(navigator.userAgent)) {
   void import('@google/model-viewer')
@@ -11,14 +11,29 @@ interface ModelViewerProps {
 export default function ModelViewer({ piece }: ModelViewerProps) {
   const [modelReady, setModelReady] = useState(false)
   const [modelFailed, setModelFailed] = useState(false)
+  const viewerRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     setModelReady(false)
     setModelFailed(false)
   }, [piece.id])
 
+  useEffect(() => {
+    const viewer = viewerRef.current
+    if (!viewer) return
+    const markReady = () => setModelReady(true)
+    const markFailed = () => setModelFailed(true)
+    viewer.addEventListener('load', markReady)
+    viewer.addEventListener('error', markFailed)
+    return () => {
+      viewer.removeEventListener('load', markReady)
+      viewer.removeEventListener('error', markFailed)
+    }
+  }, [piece.id])
+
   const viewerElement = createElement('model-viewer', {
     className: `model-viewer-element ${modelReady ? 'is-ready' : ''}`,
+    ref: viewerRef,
     src: piece.model,
     poster: piece.poster,
     alt: `Modelo tridimensional de ${piece.name}`,
@@ -28,8 +43,6 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
     ar: '',
     'ar-modes': 'webxr scene-viewer quick-look',
     'shadow-intensity': '1',
-    onLoad: () => setModelReady(true),
-    onError: () => setModelFailed(true),
   })
 
   return (

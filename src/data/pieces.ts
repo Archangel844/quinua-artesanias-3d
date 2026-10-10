@@ -3,7 +3,7 @@ import type { Piece } from '../types/catalog'
 const audio = (language: 'Quechua' | 'Español' | 'English', label: string, transcript: string) => ({
   language,
   label,
-  src: `/media/audio/${language.toLowerCase()}.mp3`,
+  src: undefined,
   transcript,
 })
 

@@ -48,6 +48,7 @@
 .narration-content { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 32px; align-items: center; padding: 26px 0; }
 .narration-label { margin: 0; font-size: 0.88rem; font-weight: 800; }
 .narration-content audio { width: 100%; }
+.audio-unavailable { margin: 0; padding: 12px 14px; background: #f9f2e6; color: var(--muted); font-size: 0.8rem; }
 .transcript { grid-column: 1 / -1; margin: 0; padding: 18px 20px; border-left: 3px solid var(--ochre); background: rgba(255, 253, 249, 0.65); color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 .transcript strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 0.73rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .onboarding-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(31, 45, 37, 0.42); }

@@ -45,18 +45,18 @@ export default function RequestForm({ piece, onSubmitted }: RequestFormProps) {
       </div>
       <div className="form-field">
         <label htmlFor="request-name">Tu nombre</label>
-        <input id="request-name" value={form.name} onChange={(event) => update('name', event.target.value)} aria-invalid={Boolean(errors.name)} />
-        {errors.name && <span className="field-error">{errors.name}</span>}
+        <input id="request-name" value={form.name} onChange={(event) => update('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'request-name-error' : undefined} />
+        {errors.name && <span className="field-error" id="request-name-error">{errors.name}</span>}
       </div>
       <div className="form-field">
         <label htmlFor="request-contact">Teléfono o correo</label>
-        <input id="request-contact" value={form.contact} onChange={(event) => update('contact', event.target.value)} aria-invalid={Boolean(errors.contact)} />
-        {errors.contact && <span className="field-error">{errors.contact}</span>}
+        <input id="request-contact" value={form.contact} onChange={(event) => update('contact', event.target.value)} aria-invalid={Boolean(errors.contact)} aria-describedby={errors.contact ? 'request-contact-error' : undefined} />
+        {errors.contact && <span className="field-error" id="request-contact-error">{errors.contact}</span>}
       </div>
       <div className="form-field">
         <label htmlFor="request-quantity">Cantidad</label>
-        <input id="request-quantity" type="number" min="1" value={form.quantity} onChange={(event) => update('quantity', Number(event.target.value))} aria-invalid={Boolean(errors.quantity)} />
-        {errors.quantity && <span className="field-error">{errors.quantity}</span>}
+        <input id="request-quantity" type="number" min="1" value={form.quantity} onChange={(event) => update('quantity', Number(event.target.value))} aria-invalid={Boolean(errors.quantity)} aria-describedby={errors.quantity ? 'request-quantity-error' : undefined} />
+        {errors.quantity && <span className="field-error" id="request-quantity-error">{errors.quantity}</span>}
       </div>
       <div className="form-field">
         <label htmlFor="request-message">Mensaje opcional</label>

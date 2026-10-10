@@ -1,6 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getPieceById } from '../data/pieces'
+import AudioNarration from '../components/AudioNarration'
+import OnboardingGuide from '../components/OnboardingGuide'
 import NotFoundPage from './NotFoundPage'
+
+const ModelViewer = lazy(() => import('../components/ModelViewer'))
 
 export default function PiecePage() {
   const { pieceId } = useParams()
@@ -18,7 +23,12 @@ export default function PiecePage() {
         <span className="reference-badge">Modelo de referencia</span>
       </div>
       <div className="piece-detail-grid">
-        <img className="piece-detail-image" src={piece.image} alt={`Vista de ${piece.name}`} />
+        <div>
+          <Suspense fallback={<div className="viewer-loading-shell">Cargando visor 3D…</div>}>
+            <ModelViewer piece={piece} />
+          </Suspense>
+          <OnboardingGuide storageKey="quinua-3d-viewer-guide" />
+        </div>
         <div className="piece-detail-copy">
           <p>{piece.culturalDescription}</p>
           <dl className="piece-facts">
@@ -30,6 +40,7 @@ export default function PiecePage() {
           <Link className="button button-primary" to={`/solicitud/${piece.id}`}>Solicitar esta pieza <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
+      <AudioNarration audios={piece.audios} />
     </section>
   )
 }

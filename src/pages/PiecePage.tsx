@@ -1,13 +1,35 @@
 import { Link, useParams } from 'react-router-dom'
+import { getPieceById } from '../data/pieces'
+import NotFoundPage from './NotFoundPage'
 
 export default function PiecePage() {
   const { pieceId } = useParams()
+  const piece = getPieceById(pieceId ?? '')
+  if (!piece) return <NotFoundPage />
   return (
     <section className="page-section container">
       <Link className="back-link" to="/catalogo">← Volver al catálogo</Link>
-      <p className="eyebrow">PIEZA · {pieceId}</p>
-      <h1>{pieceId === 'vasija-andina' ? 'Vasija Andina' : 'Pieza en preparación'}</h1>
-      <p className="page-intro">Descubre la pieza, sus dimensiones y la historia del taller que la creó.</p>
+      <p className="eyebrow">PIEZA · {piece.workshop}</p>
+      <div className="piece-detail-heading">
+        <div>
+          <h1>{piece.name}</h1>
+          <p className="page-intro">{piece.shortDescription}</p>
+        </div>
+        <span className="reference-badge">Modelo de referencia</span>
+      </div>
+      <div className="piece-detail-grid">
+        <img className="piece-detail-image" src={piece.image} alt={`Vista de ${piece.name}`} />
+        <div className="piece-detail-copy">
+          <p>{piece.culturalDescription}</p>
+          <dl className="piece-facts">
+            <div><dt>Dimensiones</dt><dd>{piece.dimensions}</dd></div>
+            <div><dt>Material</dt><dd>{piece.material}</dd></div>
+            <div><dt>Taller</dt><dd>{piece.workshop}</dd></div>
+            <div><dt>Disponibilidad</dt><dd>{piece.availability}</dd></div>
+          </dl>
+          <Link className="button button-primary" to={`/solicitud/${piece.id}`}>Solicitar esta pieza <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
     </section>
   )
 }

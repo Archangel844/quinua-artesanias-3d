@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import PieceCard from '../components/PieceCard'
+import { getFeaturedPieces } from '../data/pieces'
 
 export default function HomePage() {
   return (
@@ -22,6 +24,18 @@ export default function HomePage() {
         <div className="container story-grid">
           <p className="eyebrow">UNA MIRADA MÁS CERCANA</p>
           <p className="story-text">Cada forma guarda una memoria. Explora en 3D, escucha su historia y conoce al taller detrás de cada pieza.</p>
+        </div>
+      </section>
+      <section className="featured-section container" aria-labelledby="featured-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">PRIMERA COLECCIÓN</p>
+            <h2 id="featured-title">Piezas para conocer.</h2>
+          </div>
+          <Link className="text-link" to="/catalogo">Ver todo el catálogo <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="piece-grid">
+          {getFeaturedPieces().map((piece) => <PieceCard key={piece.id} piece={piece} />)}
         </div>
       </section>
     </div>

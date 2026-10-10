@@ -1,0 +1,26 @@
+export type Language = 'Quechua' | 'Español' | 'English'
+
+export interface AudioNarration {
+  language: Language
+  label: string
+  src: string
+  transcript: string
+}
+
+export interface Piece {
+  id: string
+  name: string
+  shortDescription: string
+  culturalDescription: string
+  workshop: string
+  material: string
+  dimensions: string
+  priceLabel: string
+  availability: string
+  image: string
+  poster: string
+  model: string
+  audios: AudioNarration[]
+  mapUrl: string
+  isReferenceModel: boolean
+}

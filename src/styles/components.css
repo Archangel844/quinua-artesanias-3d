@@ -1,1 +1,35 @@
-/* Component-specific rules are added as the catalogue and viewer are implemented. */
+.featured-section { padding: 94px 0 120px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+.section-heading h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 400; letter-spacing: -0.04em; }
+.text-link { color: var(--clay-dark); font-size: 0.88rem; font-weight: 800; text-decoration: none; }
+.text-link:hover, .text-link:focus-visible { color: var(--ink); }
+.piece-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.piece-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+.piece-card-image { display: block; overflow: hidden; aspect-ratio: 0.9; background: #ead8bd; }
+.piece-card-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 320ms ease; }
+.piece-card:hover .piece-card-image img { transform: scale(1.035); }
+.piece-card-body { padding: 20px 20px 24px; }
+.piece-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 18px; color: var(--muted); font-size: 0.68rem; }
+.piece-card-workshop, .piece-card-status { margin: 0; }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: #72915f; }
+.piece-card h2 { margin: 13px 0 8px; font-family: Georgia, serif; font-size: 1.65rem; font-weight: 400; letter-spacing: -0.04em; }
+.piece-card-body > p { min-height: 48px; margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.catalog-grid { margin-top: 56px; }
+.piece-detail-heading { display: flex; align-items: start; justify-content: space-between; gap: 24px; }
+.piece-detail-heading .page-intro { margin-bottom: 0; }
+.reference-badge { flex: 0 0 auto; padding: 9px 12px; border: 1px solid #d9b784; border-radius: 999px; color: var(--clay-dark); font-size: 0.72rem; font-weight: 800; }
+.piece-detail-grid { display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 100px); align-items: start; margin-top: 70px; }
+.piece-detail-image { width: 100%; aspect-ratio: 0.9; object-fit: cover; background: #ead8bd; }
+.piece-detail-copy > p { max-width: 550px; margin: 0 0 34px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
+.piece-facts { margin: 0 0 34px; border-top: 1px solid var(--line); }
+.piece-facts div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.piece-facts dt { color: var(--muted); font-size: 0.78rem; }
+.piece-facts dd { margin: 0; font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .section-heading, .piece-detail-heading { display: block; }
+  .section-heading .text-link { display: inline-block; margin-top: 18px; }
+  .piece-grid { grid-template-columns: 1fr; }
+  .piece-card-image { aspect-ratio: 1.15; }
+  .piece-detail-grid { grid-template-columns: 1fr; margin-top: 42px; }
+  .reference-badge { display: inline-block; margin-top: 20px; }
+}

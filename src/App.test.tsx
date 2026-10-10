@@ -25,7 +25,7 @@ describe('public route shell', () => {
 
   it('renders a piece route from its stable id', () => {
     renderAt('/pieza/vasija-andina')
-    expect(screen.getByRole('heading', { name: /vasija andina/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /vasija andina/i })).toBeInTheDocument()
   })
 
   it('renders a not-found state for unknown paths', () => {

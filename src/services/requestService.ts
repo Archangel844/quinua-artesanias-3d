@@ -44,7 +44,14 @@ export function submitRequest(input: RequestInput): RequestRecord {
     createdAt: new Date().toISOString(),
     status: 'received',
   }
-  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as RequestRecord[]
+  let existing: RequestRecord[] = []
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    if (Array.isArray(stored)) existing = stored as RequestRecord[]
+  } catch {
+    existing = []
+  }
+
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...existing, record]))
   return record
 }

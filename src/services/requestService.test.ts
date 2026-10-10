@@ -25,4 +25,10 @@ describe('requestService', () => {
     expect(record.status).toBe('received')
     expect(JSON.parse(localStorage.getItem('quinua-3d:requests') ?? '[]')).toHaveLength(1)
   })
+
+  it('recovers when the local request store contains invalid JSON', () => {
+    localStorage.setItem('quinua-3d:requests', '{invalid')
+    expect(() => submitRequest(validInput)).not.toThrow()
+    expect(JSON.parse(localStorage.getItem('quinua-3d:requests') ?? '[]')).toHaveLength(1)
+  })
 })

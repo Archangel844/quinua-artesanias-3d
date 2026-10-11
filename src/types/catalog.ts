@@ -9,6 +9,7 @@ export interface AudioNarration {
 
 export interface Piece {
   id: string
+  artisanId: string
   name: string
   shortDescription: string
   culturalDescription: string
@@ -23,4 +24,14 @@ export interface Piece {
   audios: AudioNarration[]
   mapUrl: string
   isReferenceModel: boolean
+}
+
+export interface Artisan {
+  id: string
+  name: string
+  specialty: string
+  description: string
+  location: string
+  mapUrl: string
+  pieceIds: string[]
 }

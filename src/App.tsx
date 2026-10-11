@@ -5,6 +5,7 @@ import PiecePage from './pages/PiecePage'
 import RequestPage from './pages/RequestPage'
 import RequestConfirmationPage from './pages/RequestConfirmationPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ArtisansPage from './pages/ArtisansPage'
 
 function SiteHeader() {
   return (
@@ -16,6 +17,7 @@ function SiteHeader() {
         </Link>
         <nav aria-label="Navegación principal">
           <Link to="/catalogo">Catálogo</Link>
+            <Link to="/artesanos">Artesanos</Link>
           <a href="#historia">Nuestra historia</a>
         </nav>
       </div>
@@ -42,6 +44,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogo" element={<CatalogPage />} />
+          <Route path="/artesanos" element={<ArtisansPage />} />
           <Route path="/pieza/:pieceId" element={<PiecePage />} />
           <Route path="/solicitud/:pieceId" element={<RequestPage />} />
           <Route path="/solicitud/confirmada" element={<RequestConfirmationPage />} />

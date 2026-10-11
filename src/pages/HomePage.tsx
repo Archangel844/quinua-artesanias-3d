@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import PieceCard from '../components/PieceCard'
+import ArtisanCard from '../components/ArtisanCard'
+import WelcomeGreetings from '../components/WelcomeGreetings'
+import { artisans } from '../data/artisans'
 import { getFeaturedPieces } from '../data/pieces'
 
 export default function HomePage() {
@@ -11,6 +14,7 @@ export default function HomePage() {
             <p className="eyebrow">QUINUA · AYACUCHO</p>
             <h1>Cerámica que cuenta historias.</h1>
             <p className="hero-lede">Conoce el origen, el significado y cada detalle de piezas creadas por manos de Quinua.</p>
+            <WelcomeGreetings />
             <Link className="button button-primary" to="/catalogo">Explorar piezas <span aria-hidden="true">↗</span></Link>
           </div>
           <div className="hero-art" aria-label="Ilustración de una pieza de cerámica tradicional">
@@ -36,6 +40,18 @@ export default function HomePage() {
         </div>
         <div className="piece-grid">
           {getFeaturedPieces().map((piece) => <PieceCard key={piece.id} piece={piece} />)}
+        </div>
+      </section>
+      <section className="artisan-section container" aria-labelledby="artisan-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">QUIÉNES LA CREAN</p>
+            <h2 id="artisan-title">Artesanos registrados.</h2>
+          </div>
+          <Link className="text-link" to="/artesanos">Conocer la red <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="artisan-grid artisan-grid-home">
+          {artisans.map((artisan) => <ArtisanCard key={artisan.id} artisan={artisan} />)}
         </div>
       </section>
     </div>

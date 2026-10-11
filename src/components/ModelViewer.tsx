@@ -4,6 +4,10 @@ if (typeof navigator === 'undefined' || !/jsdom/i.test(navigator.userAgent)) {
   void import('@google/model-viewer')
 }
 
+type ARViewerElement = HTMLElement & {
+  activateAR?: () => Promise<void>
+}
+
 interface ModelViewerProps {
   piece: Piece
 }
@@ -11,7 +15,8 @@ interface ModelViewerProps {
 export default function ModelViewer({ piece }: ModelViewerProps) {
   const [modelReady, setModelReady] = useState(false)
   const [modelFailed, setModelFailed] = useState(false)
-  const viewerRef = useRef<HTMLElement | null>(null)
+  const viewerRef = useRef<ARViewerElement | null>(null)
+  const [arMessage, setArMessage] = useState('')
 
   useEffect(() => {
     setModelReady(false)
@@ -31,6 +36,16 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
     }
   }, [piece.id])
 
+  const activateAR = () => {
+    setArMessage('')
+    const viewer = viewerRef.current
+    if (!viewer?.activateAR) {
+      setArMessage('Abre esta página desde un teléfono compatible con realidad aumentada.')
+      return
+    }
+    void viewer.activateAR().catch(() => setArMessage('No se pudo iniciar la realidad aumentada en este dispositivo.'))
+  }
+
   const viewerElement = createElement('model-viewer', {
     className: `model-viewer-element ${modelReady ? 'is-ready' : ''}`,
     ref: viewerRef,
@@ -42,6 +57,7 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
     'touch-action': 'pan-y',
     ar: '',
     'ar-modes': 'webxr scene-viewer quick-look',
+    'ar-scale': 'fixed',
     'shadow-intensity': '1',
   })
 
@@ -57,6 +73,10 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
         <div>
           <p className="viewer-label">Explora la pieza</p>
           <p className="viewer-note">Gira y acerca el modelo. Si tu dispositivo no admite realidad aumentada, la imagen y las dimensiones siguen disponibles.</p>
+        </div>
+        <div className="viewer-footer-actions">
+          <button className="ar-button" type="button" onClick={activateAR}>Ver en tu mesa <span aria-hidden="true">↗</span></button>
+          {arMessage && <p className="ar-message" role="status">{arMessage}</p>}
         </div>
         <p className="viewer-dimensions">{piece.dimensions}</p>
       </div>

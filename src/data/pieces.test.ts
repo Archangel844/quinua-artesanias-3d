@@ -21,6 +21,13 @@ describe('Quinua 3D catalogue data', () => {
   })
 
   it('uses the same demonstration model for every catalogue example', () => {
-    expect(new Set(pieces.map((piece) => piece.model))).toEqual(new Set(['/media/models/vasija-andina.glb']))
+    expect(new Set(pieces.map((piece) => piece.model))).toEqual(new Set(['/media/models/optimized/vasija-andina.glb']))
+  })
+
+  it('keeps a map link and three-language transcript for every piece', () => {
+    pieces.forEach((piece) => {
+      expect(piece.mapUrl).toContain('Quinua')
+      expect(piece.audios.map((audio) => audio.language)).toEqual(['Quechua', 'Español', 'English'])
+    })
   })
 })

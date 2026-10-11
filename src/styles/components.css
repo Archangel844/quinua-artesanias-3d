@@ -4,6 +4,17 @@
 .text-link { color: var(--clay-dark); font-size: 0.88rem; font-weight: 800; text-decoration: none; }
 .text-link:hover, .text-link:focus-visible { color: var(--ink); }
 .piece-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.artisan-section { padding: 0 0 120px; }
+.artisan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.artisan-card { position: relative; min-height: 310px; padding: 28px 24px 24px; border: 1px solid var(--line); background: var(--paper); }
+.artisan-card-mark { position: absolute; top: 22px; right: 24px; color: var(--ochre); font-size: 1.4rem; }
+.artisan-card .eyebrow { margin-bottom: 28px; font-size: 0.63rem; }
+.artisan-card h2 { max-width: 245px; margin: 0 0 10px; font-family: Georgia, serif; font-size: 1.65rem; font-weight: 400; letter-spacing: -0.04em; }
+.artisan-specialty, .artisan-description, .artisan-location { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+.artisan-specialty { color: var(--clay-dark); font-weight: 800; }
+.artisan-description { margin-top: 12px; }
+.artisan-location { margin-top: 18px; font-size: 0.76rem; }
+.artisan-card-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
 .piece-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
 .piece-card-image { display: block; overflow: hidden; aspect-ratio: 0.9; background: #ead8bd; }
 .piece-card-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 320ms ease; }
@@ -25,12 +36,17 @@
 .piece-facts div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .piece-facts dt { color: var(--muted); font-size: 0.78rem; }
 .piece-facts dd { margin: 0; font-size: 0.9rem; }
+.piece-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .viewer-panel { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
 .viewer-stage { position: relative; min-height: 520px; display: grid; place-items: center; overflow: hidden; background: #ead8bd; }
 .viewer-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 240ms ease; }
 .viewer-poster.is-ready { opacity: 0; }
 .model-viewer-element { position: relative; z-index: 1; width: 100%; height: 520px; opacity: 0; transition: opacity 240ms ease; }
 .model-viewer-element.is-ready { opacity: 1; }
+.viewer-footer-actions { display: grid; justify-items: center; gap: 7px; }
+.ar-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; color: #fffaf1; background: var(--clay-dark); cursor: pointer; font-size: 0.82rem; font-weight: 800; box-shadow: 0 8px 22px rgba(72, 42, 31, 0.2); }
+.ar-button:hover { background: var(--ink); }
+.ar-message { max-width: 230px; margin: 0; color: var(--clay-dark); font-size: 0.68rem; line-height: 1.35; text-align: center; }
 .viewer-status { position: absolute; z-index: 2; bottom: 18px; left: 18px; max-width: 290px; margin: 0; padding: 8px 11px; border-radius: 4px; background: rgba(31, 45, 37, 0.87); color: #fffaf1; font-size: 0.78rem; line-height: 1.4; }
 .viewer-status-error { background: rgba(143, 71, 54, 0.93); }
 .viewer-footer { display: flex; justify-content: space-between; gap: 20px; padding: 18px 20px 20px; }
@@ -80,11 +96,15 @@
   .section-heading, .piece-detail-heading { display: block; }
   .section-heading .text-link { display: inline-block; margin-top: 18px; }
   .piece-grid { grid-template-columns: 1fr; }
+  .artisan-grid { grid-template-columns: 1fr; }
   .piece-card-image { aspect-ratio: 1.15; }
   .piece-detail-grid { grid-template-columns: 1fr; margin-top: 42px; }
   .reference-badge { display: inline-block; margin-top: 20px; }
   .viewer-stage, .model-viewer-element { min-height: 430px; height: 430px; }
   .viewer-footer, .narration-content { display: block; }
+  .viewer-footer-actions { justify-items: start; margin-top: 18px; }
+  .ar-message { text-align: left; }
+  .piece-actions { display: grid; }
   .viewer-dimensions { margin-top: 14px; text-align: left; }
   .narration-content audio { margin: 18px 0; }
   .request-form { padding: 24px 18px; }

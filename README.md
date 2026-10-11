@@ -15,6 +15,7 @@ Después abre la URL que muestra Vite. Las rutas principales son:
 
 - `/`
 - `/catalogo`
+- `/artesanos`
 - `/pieza/vasija-andina`
 - `/solicitud/vasija-andina`
 
@@ -28,10 +29,12 @@ npm run preview -- --host 127.0.0.1
 
 ## Contenido
 
-Los registros de las piezas están en `src/data/pieces.ts`. Las imágenes de referencia están en `public/media/posters/`. Los modelos GLB y las grabaciones pueden reemplazarse conservando los campos `model`, `poster` y `audios` de cada pieza.
+Los registros de las piezas están en `src/data/pieces.ts` y los talleres registrados en `src/data/artisans.ts`. Las imágenes de referencia están en `public/media/posters/`. El visor usa `public/media/models/optimized/vasija-andina.glb` (5.92 MB) para las tres piezas; el GLB original se conserva aparte. Cada pieza incluye transcripciones en quechua, español e inglés y un enlace predeterminado al taller en Quinua, Huamanga.
+
+El visor muestra el botón `Ver en tu mesa` en dispositivos compatibles con realidad aumentada. Para probarlo desde un teléfono, publica el proyecto en HTTPS y abre el enlace desde Android Chrome/Scene Viewer o iPhone Safari/Quick Look. El enlace `127.0.0.1` solo sirve para el equipo donde corre el servidor y no puede usarse directamente desde el celular.
 
 La primera versión usa contenido de referencia y guarda solicitudes en el navegador mediante `localStorage`. La solicitud no confirma pago, reserva ni disponibilidad definitiva. Para pasar a operación real, reemplaza el adaptador de `src/services/requestService.ts` por un endpoint seguro o un canal de contacto validado.
 
 ## Publicación
 
-El proyecto es compatible con hosts estáticos que soporten SPA fallback. `public/_redirects` cubre hosts que usan reglas Netlify y `vercel.json` cubre Vercel. Publica el contenido generado en `dist/` después de ejecutar `npm run build`. No agregues credenciales al repositorio.
+El proyecto es compatible con hosts estáticos que soporten SPA fallback. `public/_redirects` cubre hosts que usan reglas Netlify y `vercel.json` cubre Vercel. Publica el contenido generado en `dist/` después de ejecutar `npm run build`; ambos servicios entregan HTTPS para poder probar AR. No agregues credenciales al repositorio.

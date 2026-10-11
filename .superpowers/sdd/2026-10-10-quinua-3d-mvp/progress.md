@@ -14,3 +14,6 @@ Task 6: complete (direct preview checks: /, /catalogo, /pieza/vasija-andina, /so
 Final: fixed corrupt localStorage request store (regression test RED → GREEN; final suite: 18 passed)
 Final review: completed inline; no subagent tool was available or needed.
 Final: minor deferred optimization — model-viewer vendor chunk is 296.68 kB gzip but lazy-loaded only on piece pages; revisit for a stricter mobile budget.
+Follow-up: user-approved enhancement complete — trilingual welcome, visible AR action with fixed scale, Maps links, three-language piece transcripts, and registered-artisan route/section.
+Follow-up: optimized user-provided GLB copy with Draco from 57.12 MB to 5.92 MB; original GLB files were preserved outside the commit.
+Follow-up: full verification — 22 tests passed, production build succeeded, browser smoke passed for home/artisans/piece routes; HTTPS phone test remains pending hosting credentials.

@@ -37,7 +37,10 @@ export default function PiecePage() {
             <div><dt>Taller</dt><dd>{piece.workshop}</dd></div>
             <div><dt>Disponibilidad</dt><dd>{piece.availability}</dd></div>
           </dl>
-          <Link className="button button-primary" to={`/solicitud/${piece.id}`}>Solicitar esta pieza <span aria-hidden="true">↗</span></Link>
+          <div className="piece-actions">
+            <Link className="button button-primary" to={`/solicitud/${piece.id}`}>Solicitar esta pieza <span aria-hidden="true">↗</span></Link>
+            <a className="button button-secondary" href={piece.mapUrl} target="_blank" rel="noreferrer">Ver taller en Maps <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
       <AudioNarration audios={piece.audios} />

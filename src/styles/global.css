@@ -20,6 +20,11 @@ nav a:hover, nav a:focus-visible { color: var(--ink); }
 .eyebrow { margin: 0 0 18px; color: var(--clay-dark); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em; }
 h1 { max-width: 760px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.1rem, 7vw, 6.4rem); font-weight: 400; letter-spacing: -0.055em; line-height: 0.95; }
 .hero-lede, .page-intro { max-width: 520px; margin: 28px 0 34px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.18rem); line-height: 1.65; }
+.welcome-greetings { max-width: 540px; margin: -6px 0 30px; padding: 15px 18px; border-left: 3px solid var(--ochre); background: rgba(255, 253, 249, 0.62); }
+.welcome-greetings-label { margin: 0 0 9px; color: var(--clay-dark); font-size: 0.63rem; font-weight: 800; letter-spacing: 0.12em; }
+.welcome-greetings-list { display: grid; gap: 5px; }
+.welcome-greetings-list p { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.welcome-greetings-list span { display: inline-block; min-width: 66px; color: var(--ink); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: #fffaf1; background: var(--clay); }
@@ -57,6 +62,7 @@ h1 { max-width: 760px; margin: 0; font-family: Georgia, "Times New Roman", serif
   .hero-grid { grid-template-columns: 1fr; gap: 20px; }
   .hero-art { min-height: 330px; }
   .hero-vessel { width: 55%; }
+  .welcome-greetings { margin-top: 0; }
   .story-grid { grid-template-columns: 1fr; gap: 12px; }
   .page-section { padding-top: 62px; }
   .back-link { margin-bottom: 45px; }

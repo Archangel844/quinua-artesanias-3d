@@ -16,4 +16,9 @@ describe('ModelViewer', () => {
     render(<ModelViewer piece={pieces[0]} />)
     expect(screen.getAllByRole('img', { name: new RegExp(pieces[0].name, 'i') })[0]).toHaveAttribute('src', pieces[0].poster)
   })
+
+  it('offers a visible action to place the piece on a table', () => {
+    render(<ModelViewer piece={pieces[0]} />)
+    expect(screen.getByRole('button', { name: /ver en tu mesa/i })).toBeInTheDocument()
+  })
 })

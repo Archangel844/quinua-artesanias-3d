@@ -1,4 +1,5 @@
 import type { Piece } from '../types/catalog'
+import { QUINUA_MAP_URL } from './locations'
 
 const audio = (language: 'Quechua' | 'Español' | 'English', label: string, transcript: string) => ({
   language,
@@ -27,7 +28,7 @@ export const pieces: Piece[] = [
       audio('Español', 'Escuchar en español', 'Esta vasija lleva consigo la memoria de Quinua.'),
       audio('English', 'Listen in English', 'This vessel carries the memory of Quinua.'),
     ],
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Taller+Familia+Huam%C3%A1n%2C+Quinua%2C+Huamanga%2C+Ayacucho',
+    mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
   },
   {
@@ -49,7 +50,7 @@ export const pieces: Piece[] = [
       audio('Español', 'Escuchar en español', 'En Quinua, el torito representa una vida buena y compartida.'),
       audio('English', 'Listen in English', 'In Quinua, the little bull represents protection, abundance and shared life.'),
     ],
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Taller+Cer%C3%A1mica+Rojas%2C+Quinua%2C+Huamanga%2C+Ayacucho',
+    mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
   },
   {
@@ -71,7 +72,7 @@ export const pieces: Piece[] = [
       audio('Español', 'Escuchar en español', 'Una pequeña arquitectura para llevar contigo el paisaje de Quinua.'),
       audio('English', 'Listen in English', 'This small architecture carries the memory of Quinua’s landscape.'),
     ],
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Taller+Arte+y+Tierra%2C+Quinua%2C+Huamanga%2C+Ayacucho',
+    mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
   },
 ]

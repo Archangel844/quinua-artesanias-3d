@@ -25,6 +25,8 @@ describe('Quinua 3D catalogue data', () => {
   })
 
   it('keeps a map link and three-language transcript for every piece', () => {
+    const mapUrls = new Set(pieces.map((piece) => piece.mapUrl))
+    expect(mapUrls).toEqual(new Set(['https://www.google.com/maps/search/?api=1&query=Quinua%2C+Huamanga%2C+Ayacucho%2C+Per%C3%BA']))
     pieces.forEach((piece) => {
       expect(piece.mapUrl).toContain('Quinua')
       expect(piece.audios.map((audio) => audio.language)).toEqual(['Quechua', 'Español', 'English'])

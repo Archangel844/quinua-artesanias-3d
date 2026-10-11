@@ -17,3 +17,4 @@ Final: minor deferred optimization — model-viewer vendor chunk is 296.68 kB gz
 Follow-up: user-approved enhancement complete — trilingual welcome, visible AR action with fixed scale, Maps links, three-language piece transcripts, and registered-artisan route/section.
 Follow-up: optimized user-provided GLB copy with Draco from 57.12 MB to 5.92 MB; original GLB files were preserved outside the commit.
 Follow-up: full verification — 22 tests passed, production build succeeded, browser smoke passed for home/artisans/piece routes; HTTPS phone test remains pending hosting credentials.
+Follow-up: location policy clarified — all piece and artisan Maps links now target the district of Quinua, Huamanga, Ayacucho through one shared default URL.

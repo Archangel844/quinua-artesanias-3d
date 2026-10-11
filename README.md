@@ -29,7 +29,7 @@ npm run preview -- --host 127.0.0.1
 
 ## Contenido
 
-Los registros de las piezas están en `src/data/pieces.ts` y los talleres registrados en `src/data/artisans.ts`. Las imágenes de referencia están en `public/media/posters/`. El visor usa `public/media/models/optimized/vasija-andina.glb` (5.92 MB) para las tres piezas; el GLB original se conserva aparte. Cada pieza incluye transcripciones en quechua, español e inglés y un enlace predeterminado al taller en Quinua, Huamanga.
+Los registros de las piezas están en `src/data/pieces.ts` y los talleres registrados en `src/data/artisans.ts`. Las imágenes de referencia están en `public/media/posters/`. El visor usa `public/media/models/optimized/vasija-andina.glb` (5.92 MB) para las tres piezas; el GLB original se conserva aparte. Cada pieza incluye transcripciones en quechua, español e inglés y un enlace predeterminado al distrito de Quinua, Huamanga, Ayacucho.
 
 El visor muestra el botón `Ver en tu mesa` en dispositivos compatibles con realidad aumentada. Para probarlo desde un teléfono, publica el proyecto en HTTPS y abre el enlace desde Android Chrome/Scene Viewer o iPhone Safari/Quick Look. El enlace `127.0.0.1` solo sirve para el equipo donde corre el servidor y no puede usarse directamente desde el celular.
 

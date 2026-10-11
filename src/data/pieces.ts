@@ -41,7 +41,7 @@ export const pieces: Piece[] = [
     availability: 'Consultar disponibilidad',
     image: '/media/posters/torito-de-quinua.svg',
     poster: '/media/posters/torito-de-quinua.svg',
-    model: '/media/models/torito-de-quinua.glb',
+    model: '/media/models/vasija-andina.glb',
     audios: [
       audio('Quechua', 'Escuchar en quechua', 'Quinua llaqtapi toritoqa allin kawsayta rikuchin.'),
       audio('Español', 'Escuchar en español', 'En Quinua, el torito representa una vida buena y compartida.'),
@@ -61,7 +61,7 @@ export const pieces: Piece[] = [
     availability: 'Pieza de referencia',
     image: '/media/posters/iglesia-de-quinua.svg',
     poster: '/media/posters/iglesia-de-quinua.svg',
-    model: '/media/models/iglesia-de-quinua.glb',
+    model: '/media/models/vasija-andina.glb',
     audios: [
       audio('Español', 'Escuchar en español', 'Una pequeña arquitectura para llevar contigo el paisaje de Quinua.'),
     ],

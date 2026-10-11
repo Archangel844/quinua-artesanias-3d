@@ -19,4 +19,8 @@ describe('Quinua 3D catalogue data', () => {
     expect(getPieceById('missing-piece')).toBeUndefined()
     expect(getFeaturedPieces().length).toBeGreaterThan(0)
   })
+
+  it('uses the same demonstration model for every catalogue example', () => {
+    expect(new Set(pieces.map((piece) => piece.model))).toEqual(new Set(['/media/models/vasija-andina.glb']))
+  })
 })

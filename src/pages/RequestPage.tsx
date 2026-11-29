@@ -1,13 +1,20 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RequestForm from '../components/RequestForm'
-import { getPieceById } from '../data/pieces'
+import { usePieceById } from '../hooks/useCatalogPieces'
 import type { RequestRecord } from '../services/requestService'
 import NotFoundPage from './NotFoundPage'
 
 export default function RequestPage() {
   const { pieceId } = useParams()
   const navigate = useNavigate()
-  const piece = getPieceById(pieceId ?? '')
+  const { piece, isLoading } = usePieceById(pieceId)
+  if (!piece && isLoading) {
+    return (
+      <section className="page-section container">
+        <p className="page-intro">Cargando pieza…</p>
+      </section>
+    )
+  }
   if (!piece) return <NotFoundPage />
 
   const handleSubmitted = (record: RequestRecord) => {

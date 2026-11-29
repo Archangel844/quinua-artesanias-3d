@@ -24,7 +24,9 @@
 .piece-card-workshop, .piece-card-status { margin: 0; }
 .status-dot { width: 5px; height: 5px; border-radius: 50%; background: #72915f; }
 .piece-card h2 { margin: 13px 0 8px; font-family: Georgia, serif; font-size: 1.65rem; font-weight: 400; letter-spacing: -0.04em; }
-.piece-card-body > p { min-height: 48px; margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.piece-card-body > p { min-height: 48px; margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.piece-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.piece-card-price { color: var(--ink); font-size: 0.84rem; font-weight: 700; }
 .catalog-grid { margin-top: 56px; }
 .piece-detail-heading { display: flex; align-items: start; justify-content: space-between; gap: 24px; }
 .piece-detail-heading .page-intro { margin-bottom: 0; }

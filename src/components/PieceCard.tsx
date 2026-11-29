@@ -19,7 +19,10 @@ export default function PieceCard({ piece }: PieceCardProps) {
         </div>
         <h2>{piece.name}</h2>
         <p>{piece.shortDescription}</p>
-        <Link className="text-link" to={`/pieza/${piece.id}`}>Ver pieza <span aria-hidden="true">↗</span></Link>
+        <div className="piece-card-footer">
+          <span className="piece-card-price">{piece.priceLabel}</span>
+          <Link className="text-link" to={`/pieza/${piece.id}`}>Ver pieza <span aria-hidden="true">↗</span></Link>
+        </div>
       </div>
     </article>
   )

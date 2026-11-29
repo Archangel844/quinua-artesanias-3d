@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getPieceById } from '../data/pieces'
+import { usePieceById } from '../hooks/useCatalogPieces'
 import AudioNarration from '../components/AudioNarration'
 import OnboardingGuide from '../components/OnboardingGuide'
 import NotFoundPage from './NotFoundPage'
@@ -9,7 +9,14 @@ const ModelViewer = lazy(() => import('../components/ModelViewer'))
 
 export default function PiecePage() {
   const { pieceId } = useParams()
-  const piece = getPieceById(pieceId ?? '')
+  const { piece, isLoading } = usePieceById(pieceId)
+  if (!piece && isLoading) {
+    return (
+      <section className="page-section container">
+        <p className="page-intro">Cargando pieza…</p>
+      </section>
+    )
+  }
   if (!piece) return <NotFoundPage />
   return (
     <section className="page-section container">
@@ -20,7 +27,7 @@ export default function PiecePage() {
           <h1>{piece.name}</h1>
           <p className="page-intro">{piece.shortDescription}</p>
         </div>
-        <span className="reference-badge">Modelo de referencia</span>
+        <span className="reference-badge">{piece.isReferenceModel ? 'Modelo de referencia' : 'Pieza de artesano'}</span>
       </div>
       <div className="piece-detail-grid">
         <div>
@@ -32,6 +39,7 @@ export default function PiecePage() {
         <div className="piece-detail-copy">
           <p>{piece.culturalDescription}</p>
           <dl className="piece-facts">
+            <div><dt>Precio</dt><dd>{piece.priceLabel}</dd></div>
             <div><dt>Dimensiones</dt><dd>{piece.dimensions}</dd></div>
             <div><dt>Material</dt><dd>{piece.material}</dd></div>
             <div><dt>Taller</dt><dd>{piece.workshop}</dd></div>

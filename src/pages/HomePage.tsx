@@ -3,9 +3,11 @@ import PieceCard from '../components/PieceCard'
 import ArtisanCard from '../components/ArtisanCard'
 import WelcomeGreetings from '../components/WelcomeGreetings'
 import { artisans } from '../data/artisans'
-import { getFeaturedPieces } from '../data/pieces'
+import { useCatalogPieces } from '../hooks/useCatalogPieces'
 
 export default function HomePage() {
+  const { pieces: catalogPieces } = useCatalogPieces()
+
   return (
     <div>
       <section className="hero-section">
@@ -38,7 +40,7 @@ export default function HomePage() {
           <Link className="text-link" to="/catalogo">Ver todo el catálogo <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="piece-grid">
-          {getFeaturedPieces().map((piece) => <PieceCard key={piece.id} piece={piece} />)}
+          {catalogPieces.map((piece) => <PieceCard key={piece.id} piece={piece} />)}
         </div>
       </section>
       <section className="artisan-section container" aria-labelledby="artisan-title">

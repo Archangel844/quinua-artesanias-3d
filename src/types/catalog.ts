@@ -35,3 +35,13 @@ export interface Artisan {
   mapUrl: string
   pieceIds: string[]
 }
+
+export interface RemotePieceRecord {
+  id: string
+  codigo_artesano: string
+  nombre: string
+  precio: number | string
+  modeloUrl: string
+  portadaUrl: string
+  createdAt?: string
+}

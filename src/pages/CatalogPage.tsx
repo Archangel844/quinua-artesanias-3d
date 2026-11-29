@@ -1,7 +1,9 @@
 import PieceCard from '../components/PieceCard'
-import { pieces } from '../data/pieces'
+import { useCatalogPieces } from '../hooks/useCatalogPieces'
 
 export default function CatalogPage() {
+  const { pieces } = useCatalogPieces()
+
   return (
     <section className="page-section container">
       <p className="eyebrow">COLECCIÓN ABIERTA</p>

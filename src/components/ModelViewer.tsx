@@ -22,7 +22,7 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
   useEffect(() => {
     setModelReady(false)
     setModelFailed(false)
-  }, [piece.id])
+  }, [piece.id, piece.model])
 
   useEffect(() => {
     const viewer = viewerRef.current
@@ -38,7 +38,7 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
       viewer.removeEventListener('load', markReady)
       viewer.removeEventListener('error', markFailed)
     }
-  }, [piece.id])
+  }, [piece.id, piece.model])
 
   const activateAR = () => {
     setArMessage('')

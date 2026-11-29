@@ -5,11 +5,12 @@ import { pieces } from '../data/pieces'
 
 describe('AudioNarration', () => {
   it('renders a transcript for every available language', () => {
-    render(<AudioNarration audios={pieces[0].audios} />)
+    const view = render(<AudioNarration audios={pieces[0].audios} />)
     pieces[0].audios.forEach((audio) => {
       fireEvent.click(screen.getByRole('tab', { name: audio.language }))
       expect(screen.getByText(audio.transcript)).toBeInTheDocument()
+      expect(view.container.querySelector('audio')).toHaveAttribute('src', audio.src)
     })
-    expect(screen.getByText(/grabación de audio pendiente/i)).toBeInTheDocument()
+    expect(screen.queryByText(/grabación de audio pendiente/i)).not.toBeInTheDocument()
   })
 })

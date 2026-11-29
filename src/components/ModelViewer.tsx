@@ -6,6 +6,7 @@ if (typeof navigator === 'undefined' || !/jsdom/i.test(navigator.userAgent)) {
 
 type ARViewerElement = HTMLElement & {
   activateAR?: () => Promise<void>
+  loaded?: boolean
 }
 
 interface ModelViewerProps {
@@ -28,6 +29,9 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
     if (!viewer) return
     const markReady = () => setModelReady(true)
     const markFailed = () => setModelFailed(true)
+    // With a cached GLB, model-viewer can finish before React attaches
+    // listeners. Read its current state as well as listening for future events.
+    if (viewer.loaded) markReady()
     viewer.addEventListener('load', markReady)
     viewer.addEventListener('error', markFailed)
     return () => {
@@ -49,10 +53,11 @@ export default function ModelViewer({ piece }: ModelViewerProps) {
   const viewerElement = createElement('model-viewer', {
     className: `model-viewer-element ${modelReady ? 'is-ready' : ''}`,
     ref: viewerRef,
+    key: piece.model,
     src: piece.model,
     poster: piece.poster,
     alt: `Modelo tridimensional de ${piece.name}`,
-    loading: 'lazy',
+    loading: 'eager',
     'camera-controls': '',
     'touch-action': 'pan-y',
     ar: '',

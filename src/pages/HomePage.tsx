@@ -17,10 +17,9 @@ export default function HomePage() {
             <WelcomeGreetings />
             <Link className="button button-primary" to="/catalogo">Explorar piezas <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="hero-art" aria-label="Ilustración de una pieza de cerámica tradicional">
-            <div className="hero-sun" />
-            <div className="hero-vessel" />
-            <span className="hero-caption">HECHO A MANO<br />EN QUINUA</span>
+          <div className="hero-art" aria-label="Paisaje de la pampa de Quinua">
+            <img className="hero-obelisk-photo" src="/media/heroes-pampa-quinua.webp" alt="Paisaje de la pampa de Quinua con el Obelisco" />
+            <span className="hero-caption">SÍMBOLO DE<br />QUINUA</span>
           </div>
         </div>
       </section>

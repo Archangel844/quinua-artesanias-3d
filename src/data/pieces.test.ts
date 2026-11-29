@@ -21,7 +21,12 @@ describe('Quinua 3D catalogue data', () => {
   })
 
   it('uses the same demonstration model for every catalogue example', () => {
-    expect(new Set(pieces.map((piece) => piece.model))).toEqual(new Set(['/media/models/optimized/vasija-andina.glb']))
+    expect(new Set(pieces.map((piece) => piece.model))).toEqual(new Set(['/media/models/nuevomodelo.glb']))
+  })
+
+  it('uses optimized photographic thumbnails for the catalogue and viewer posters', () => {
+    expect(pieces.every((piece) => piece.image.endsWith('.webp'))).toBe(true)
+    expect(pieces.map((piece) => piece.poster)).toEqual(pieces.map((piece) => piece.image))
   })
 
   it('keeps a map link and three-language transcript for every piece', () => {

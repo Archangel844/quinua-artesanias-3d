@@ -1,4 +1,5 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import CatalogPage from './pages/CatalogPage'
 import PiecePage from './pages/PiecePage'
@@ -8,6 +9,8 @@ import NotFoundPage from './pages/NotFoundPage'
 import ArtisansPage from './pages/ArtisansPage'
 
 function SiteHeader() {
+  const location = useLocation()
+  const isActive = (path: string) => location.pathname === path
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -16,13 +19,24 @@ function SiteHeader() {
           <span>QUINUA <em>3D</em></span>
         </Link>
         <nav aria-label="Navegación principal">
-          <Link to="/catalogo">Catálogo</Link>
-            <Link to="/artesanos">Artesanos</Link>
-          <a href="#historia">Nuestra historia</a>
+          <Link className={isActive('/catalogo') ? 'is-active' : undefined} to="/catalogo" aria-current={isActive('/catalogo') ? 'page' : undefined}>Catálogo</Link>
+          <Link className={isActive('/artesanos') ? 'is-active' : undefined} to="/artesanos" aria-current={isActive('/artesanos') ? 'page' : undefined}>Artesanos</Link>
+          <a href="/#historia">Nuestra historia</a>
         </nav>
       </div>
     </header>
   )
+}
+
+function ScrollToTop() {
+  const location = useLocation()
+
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+  }, [location.pathname, location.search])
+
+  return null
 }
 
 function SiteFooter() {
@@ -39,6 +53,7 @@ function SiteFooter() {
 export default function App() {
   return (
     <div className="app-shell">
+      <ScrollToTop />
       <SiteHeader />
       <main>
         <Routes>

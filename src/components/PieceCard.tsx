@@ -9,7 +9,7 @@ export default function PieceCard({ piece }: PieceCardProps) {
   return (
     <article className="piece-card">
       <Link className="piece-card-image" to={`/pieza/${piece.id}`} aria-label={`Ver ${piece.name}`}>
-        <img src={piece.image} alt={`Vista de ${piece.name}`} loading="lazy" />
+        <img src={piece.image} alt={`Fotografía de ${piece.name}`} loading="lazy" decoding="async" />
       </Link>
       <div className="piece-card-body">
         <div className="piece-card-meta">

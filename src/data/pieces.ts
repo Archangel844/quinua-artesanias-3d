@@ -1,10 +1,10 @@
 import type { Piece } from '../types/catalog'
 import { QUINUA_MAP_URL } from './locations'
 
-const audio = (language: 'Quechua' | 'Español' | 'English', label: string, transcript: string) => ({
+const audio = (language: 'Quechua' | 'Español' | 'English', label: string, src: string, transcript: string) => ({
   language,
   label,
-  src: undefined,
+  src,
   transcript,
 })
 
@@ -20,13 +20,13 @@ export const pieces: Piece[] = [
     dimensions: 'Alto 18 cm · ancho 15 cm',
     priceLabel: 'Precio referencial: S/ 85',
     availability: 'Disponible para solicitar',
-    image: '/media/posters/vasija-andina.svg',
-    poster: '/media/posters/vasija-andina.svg',
-    model: '/media/models/optimized/vasija-andina.glb',
+    image: '/media/posters/vasija-andina.webp',
+    poster: '/media/posters/vasija-andina.webp',
+    model: '/media/models/nuevomodelo.glb',
     audios: [
-      audio('Quechua', 'Escuchar en quechua', 'Kay mankaqa Quinua llaqtapa yuyayninta apamun.'),
-      audio('Español', 'Escuchar en español', 'Esta vasija lleva consigo la memoria de Quinua.'),
-      audio('English', 'Listen in English', 'This vessel carries the memory of Quinua.'),
+      audio('Quechua', 'Escuchar en quechua', '/media/audio/vasija-qu.mp3', 'Kay mankaqa Quinua llaqtapa yuyayninta apamun.'),
+      audio('Español', 'Escuchar en español', '/media/audio/vasija-es.mp3', 'Esta vasija lleva consigo la memoria de Quinua.'),
+      audio('English', 'Listen in English', '/media/audio/vasija-in.mp3', 'This vessel carries the memory of Quinua.'),
     ],
     mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
@@ -42,13 +42,13 @@ export const pieces: Piece[] = [
     dimensions: 'Alto 14 cm · largo 19 cm',
     priceLabel: 'Precio referencial: S/ 70',
     availability: 'Consultar disponibilidad',
-    image: '/media/posters/torito-de-quinua.svg',
-    poster: '/media/posters/torito-de-quinua.svg',
-    model: '/media/models/optimized/vasija-andina.glb',
+    image: '/media/posters/torito-de-quinua.webp',
+    poster: '/media/posters/torito-de-quinua.webp',
+    model: '/media/models/nuevomodelo.glb',
     audios: [
-      audio('Quechua', 'Escuchar en quechua', 'Quinua llaqtapi toritoqa allin kawsayta rikuchin.'),
-      audio('Español', 'Escuchar en español', 'En Quinua, el torito representa una vida buena y compartida.'),
-      audio('English', 'Listen in English', 'In Quinua, the little bull represents protection, abundance and shared life.'),
+      audio('Quechua', 'Escuchar en quechua', '/media/audio/torito-qu.mp3', 'Quinua llaqtapi toritoqa allin kawsayta rikuchin.'),
+      audio('Español', 'Escuchar en español', '/media/audio/torito-es.mp3', 'En Quinua, el torito representa una vida buena y compartida.'),
+      audio('English', 'Listen in English', '/media/audio/torito-in.mp3', 'In Quinua, the little bull represents protection, abundance and shared life.'),
     ],
     mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
@@ -64,13 +64,13 @@ export const pieces: Piece[] = [
     dimensions: 'Alto 12 cm · ancho 11 cm',
     priceLabel: 'Precio referencial: S/ 95',
     availability: 'Pieza de referencia',
-    image: '/media/posters/iglesia-de-quinua.svg',
-    poster: '/media/posters/iglesia-de-quinua.svg',
-    model: '/media/models/optimized/vasija-andina.glb',
+    image: '/media/posters/iglesia-de-quinua.webp',
+    poster: '/media/posters/iglesia-de-quinua.webp',
+    model: '/media/models/nuevomodelo.glb',
     audios: [
-      audio('Quechua', 'Escuchar en quechua', 'Kay Quinua iglesiaq llaqtapa yuyayninta apamun.'),
-      audio('Español', 'Escuchar en español', 'Una pequeña arquitectura para llevar contigo el paisaje de Quinua.'),
-      audio('English', 'Listen in English', 'This small architecture carries the memory of Quinua’s landscape.'),
+      audio('Quechua', 'Escuchar en quechua', '/media/audio/iglesia-qu.mp3', 'Kay Quinua iglesiaq llaqtapa yuyayninta apamun.'),
+      audio('Español', 'Escuchar en español', '/media/audio/iglesia-es.mp3', 'Una pequeña arquitectura para llevar contigo el paisaje de Quinua.'),
+      audio('English', 'Listen in English', '/media/audio/iglesia-in.mp3', 'This small architecture carries the memory of Quinua’s landscape.'),
     ],
     mapUrl: QUINUA_MAP_URL,
     isReferenceModel: true,
